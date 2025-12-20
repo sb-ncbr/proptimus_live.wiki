@@ -13,9 +13,7 @@ The main page allows uploading the chosen structure from AlphaFold DB and settin
 <img width="500"  alt="image" src="https://github.com/user-attachments/assets/7b1d598c-1545-44cd-99f1-15583c5723a9" />
 </p>
 
-The UniProt codes of the proteins can be obtained directly from AlphaFold DB. Here, you can search for your protein, gene, or organism. Examples of UniProt codes accepted by PROPTIMUS LIVE: [A0A159JYF7](https://alphafold.ebi.ac.uk/entry/AF-A0A159JYF7-F1), or [Q5VSL9-4](https://alphafold.ebi.ac.uk/entry/AF-Q5VSL9-4-F1). 
-
-By clicking on the “Start optimisation” button, the optimisations start, and the user is redirected to the Calculation progress page.
+The UniProt codes of the proteins can be obtained directly from AlphaFold DB. Here, you can search for your protein, gene, or organism. Examples of UniProt codes accepted by PROPTIMUS LIVE: [A0A159JYF7](https://alphafold.ebi.ac.uk/entry/AF-A0A159JYF7-F1), or [Q5VSL9-4](https://alphafold.ebi.ac.uk/entry/AF-Q5VSL9-4-F1). By clicking on the “Start optimisation” button, the optimisations start, and the user is redirected to the Calculation progress page.
 
 # Optimisation status page
 
@@ -28,7 +26,7 @@ This page informs a user about the optimisation job status (queued or running) a
 
 When the optimisation is complete, the user is redirected to the Optimisation results page. 
 
-## Optimisation details
+## Optimisation process
 If the user enters a UniProt ID, the structure is downloaded from the AlphaFold DB in PDB format. The downloaded or user-uploaded structure is then checked for the presence of non-physically predicted atoms. Any structural errors found are resolved by removing the incorrectly predicted atoms and re-adding them using the pdb2pqr tool. If the structure contains any non-standard residues, the check for non-physically placed atoms is skipped. Then the structure is protonated by the pdb2pqr tool [Olsson2011] at the user-defined pH. Pdb2pqr tool is run with default settings. If the user uploads a protein structure with hydrogen atoms, the addition of hydrogens by the pdb2pqr tool is skipped. Subsequently, protein optimisation is performed using a physics-based, generic, partially polarizable force field, GFN-Force-Field [Spicher2020], implemented in the xtb software [Bannwarth2021]. Solvent is included during optimisation via the ALPB model [Ehlert2021]. The calculation is accelerated by a divide-and-conquer RAPHAN approach, whose results are comparable to those obtained by optimisation with constrained α-carbons. The average optimisation speed is usually 1000 atoms per minute. Details regarding the RAPHAN approach are described in a separate [article](https://www.biorxiv.org/content/10.1101/2025.11.24.690085v1.full).
 
 # Optimisation results page
@@ -36,7 +34,7 @@ If the user enters a UniProt ID, the structure is downloaded from the AlphaFold 
 This page includes optimisation process identifiers, visualisation of original and optimised structures and a download data section.
 
 ## Visualization of the structures
-**PROPTIMUS LIVE** integrates the Mol* viewer [Sehnal2021] to display both the original and optimised structures. 
+PROPTIMUS LIVE integrates the Mol* viewer [Sehnal2021] to display both the original and optimised structures. 
 
 <p align="center">
 <img width="500"  alt="image" src="https://github.com/user-attachments/assets/af6cf69d-b3bc-45d4-875e-cd33869fe0e8" />
