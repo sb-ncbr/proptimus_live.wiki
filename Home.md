@@ -1,19 +1,39 @@
-# Overview
-
-[PROPTIMUS LIVE](https://proptimus.ceitec.cz/) is a freely available application for the constrained α-carbons optimisation of (but not limited to) ML-predicted protein structures. 
-It is powered by the [GFN-Force-Field](https://onlinelibrary.wiley.com/doi/full/10.1002/anie.202004239), accelerated by a divide-and-conquer [RAPHAN](https://www.biorxiv.org/content/10.1101/2025.11.24.690085v1.full) approach. 
+[PROPTIMUS LIVE](https://proptimus.ceitec.cz/live) is a freely available application for the local constrained α-carbons optimisation of protein structures. It is powered by the [GFN-Force-Field](https://onlinelibrary.wiley.com/doi/full/10.1002/anie.202004239), accelerated by a divide-and-conquer [RAPHAN](https://www.biorxiv.org/content/10.1101/2025.11.24.690085v1.full) approach. 
 This website is free and open to all users, with no login requirement.
 
 
-# Main Page
+# Input protein structure
 
-The main page allows uploading the chosen structure from AlphaFold DB and setting the pH at which the optimised structure is to be protonated. The structure must be defined by its UniProt [UniProt2019] accession number (so-called UniProt ID or UniProt code). The user also has the option to upload their own structure in PDB format:
+The main page allows uploading the protein structure and setting the pH at which the optimised structure is to be protonated (in case the protein contains no hydrogens). The PROPTIMUS LIVE application supports three input options: The first option is to upload a PDB file. The second option is to enter a four-character PDB ID, and the protein is then downloaded from [PDB](https://www.rcsb.org/). The third option is to enter the UniProt accession number, and the protein is downloaded from [AlphaFold DB](https://alphafold.ebi.ac.uk/). The PDB IDs can be obtained from the PDB, whereas the UniProt codes for the proteins can be obtained from AlphaFold DB. 
 
-<p align="center">
-<img width="500"  alt="image" src="https://github.com/user-attachments/assets/7b1d598c-1545-44cd-99f1-15583c5723a9" />
-</p>
+The page also includes two examples of input from the AlphaFold DB.
+<img width="928" height="276" alt="image" src="https://github.com/user-attachments/assets/e9aa61a5-5e0a-4bd9-bef6-860b0c154d0a" />
 
-The UniProt codes of the proteins can be obtained directly from AlphaFold DB. Here, you can search for your protein, gene, or organism. Examples of UniProt codes accepted by PROPTIMUS LIVE: [A0A159JYF7](https://alphafold.ebi.ac.uk/entry/AF-A0A159JYF7-F1), or [Q5VSL9-4](https://alphafold.ebi.ac.uk/entry/AF-Q5VSL9-4-F1). By clicking on the “Start optimisation” button, the optimisations start, and the user is redirected to the Calculation progress page.
+# Preprocessing
+If hydrogen atoms are missing in the protein, the structure
+undergoes preprocessing, which comprises two distinct phases:
+
+1) **Correction of unphysically positioned atoms:** In
+the case of ML-predicted structures from AlphaFold DB,
+non-physically positioned atoms are detected, removed, and
+subsequently re-added. Atoms
+in unphysical positions are identified based on the discrepancy
+between the set of canonical bonds as defined in Chemical
+Compound Dictionary ([CCD](https://www.wwpdb.org/data/ccd)) and those inferred by [RDKit](https://www.rdkit.org/docs/GettingStartedInPython.html).
+Removal and re-addition are performed using the [Biopython](https://biopython.org/wiki/Documentation)
+and [PDB2PQR](https://pdb2pqr.readthedocs.io/en/latest/) libraries.
+
+2) **Adding hydrogens:** Hydrogen atoms are added to the
+structure based on the user-defined pH. For proteins consisting
+of standard amino acids, the [PDB2PQR](https://pdb2pqr.readthedocs.io/en/latest/) software is employed
+alongside the PROPKA3 library (33), which considers the
+influence of the surrounding environment when determining the
+protonation states of titratable residues. If the protein includes
+non-standard residues, PROPTIMUS LIVE utilises a more
+universal hydride library (34); however, this library determines
+the protonation states of titratable amino acids solely based on
+their dissociation constants.
+
 
 # Optimisation status page
 
@@ -53,15 +73,4 @@ The ”Download optimised structure” button allows the user to download a ZIP 
 
 If you encounter an error or have an idea for an improvement, please send a report to Ondrej Schindler ([ondrej.schindler@mail.muni.cz](mailto:ondrej.schindler@mail.muni.cz)) or open a [GitHub issue](https://github.com/sb-ncbr/proptimus_live/issues).
 Thank you!
-
-# References
-* [Jumper2021] Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., ..., Hassabis, D. (2021). Highly accurate protein structure prediction with AlphaFold. **Nature**, 596(7873), 583-589.
-* [Varadi2022] Varadi, M., Anyango, S., Deshpande, M., Nair, S., Natassia, C., Yordanova, G., ..., Velankar, S. (2022). AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. **Nucleic acids research**, 50(D1), D439-D444.
-* [UniProt2019] UniProt Consortium. (2019). UniProt: a worldwide hub of protein knowledge. **Nucleic acids research**, 47(D1), D506-D515.
-* [Olsson2011] Olsson, M. H., Søndergaard, C. R., Rostkowski, M., Jensen, J. H. (2011). PROPKA3: consistent treatment of internal and surface residues in empirical pKa predictions. **Journal of chemical theory and computation**, 7(2), 525-537.
-* [Sehnal2021] Sehnal, D., Bittrich, S., Deshpande, M., Svobodová, R., Berka, K., Bazgier, V., ... & Rose, A. S. (2021). Mol* Viewer: modern web app for 3D visualization and analysis of large biomolecular structures. **Nucleic Acids Research**, 49(W1), W431-W437.
-* [Spicher2020] Spicher, S., & Grimme, S. (2020). Robust atomistic modeling of materials, organometallic, and biochemical systems. **Angewandte Chemie International Edition**, 59(36), 15665-15673.
-* [Bannwarth2021] Bannwarth, C., Caldeweyher, E., Ehlert, S., Hansen, A., Pracht, P., Seibert, J., ... & Grimme, S. (2021). Extended tight‐binding quantum chemistry methods. **Wiley Interdisciplinary Reviews: Computational Molecular Science**, 11(2), e1493.
-* [Ehlert2021] Ehlert, S., Stahn, M., Spicher, S., & Grimme, S. (2021). Robust and efficient implicit solvation model for fast semiempirical methods. **Journal of Chemical Theory and Computation**, 17(7), 4250-4261.
-* [Schindler2023] Schindler, O., Berka, K., Cantara, A., Křenek, A., Tichý, D., Raček, T., & Svobodová, R. (2023). αCharges: partial atomic charges for AlphaFold structures in high quality. **Nucleic Acids Research**, gkad349.
 
