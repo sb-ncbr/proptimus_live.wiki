@@ -17,9 +17,8 @@ Please note that if a PDB file contains multiple models, only the first model is
 
 When a protein is submitted, the user is redirected to the optimisation status page, which displays the optimisation job status (queued or running) and the estimated maximum remaining time. If the user wants to close the page, they must save the Optimisation status page address for later access to the optimisation results. 
 
-<p align="center">
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/fdb00940-e157-4a9c-ac2c-13d3e9a4ed61" />
-</p>
+
 
 When the optimisation is complete, the user is redirected to the Optimisation results page. 
 
